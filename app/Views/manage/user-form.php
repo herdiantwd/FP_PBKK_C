@@ -4,7 +4,7 @@
     <div class="row g-3">
         <?php foreach (['name' => 'Nama', 'email' => 'Email', 'phone' => 'Telepon'] as $key => $label): ?>
             <div class="col-md-4">
-                <label class="form-label" for="<?= $prefix . $key ?>"><?= $label ?></label><input class="form-control" id="<?= $prefix . $key ?>" name="<?= $key ?>" type="<?= $key === 'email' ? 'email' : 'text' ?>" value="<?= esc($account[$key] ?? '', 'attr') ?>" <?= $key !== 'phone' ? 'required' : '' ?> maxlength="<?= $key === 'name' ? 120 : ($key === 'email' ? 190 : 30) ?>">
+                <label class="form-label" for="<?= $prefix . $key ?>"><?= $label ?></label><input class="form-control" id="<?= $prefix . $key ?>" name="<?= $key ?>" type="<?= $key === 'email' ? 'email' : ($key === 'phone' ? 'tel' : 'text') ?>" value="<?= esc($account[$key] ?? '', 'attr') ?>" <?= $key !== 'phone' ? 'required' : '' ?> maxlength="<?= $key === 'name' ? 120 : ($key === 'email' ? 190 : 30) ?>">
             </div>
         <?php endforeach ?>
         <div class="col-md-4">

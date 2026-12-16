@@ -7,10 +7,10 @@
         <title>
             <?= esc($title) ?> · TIKETIN
         </title>
-        <link rel="icon" href="<?= base_url('assets/favicon.svg') ?>">
-        <link rel="stylesheet" href="<?= base_url('assets/vendor/bootstrap.min.css') ?>">
-        <link rel="stylesheet" href="<?= base_url('assets/vendor/dataTables.dataTables.min.css') ?>">
-        <link rel="stylesheet" href="<?= base_url('assets/app.css') ?>">
+        <link rel="icon" href="/assets/favicon.svg">
+        <link rel="stylesheet" href="/assets/vendor/bootstrap.min.css">
+        <link rel="stylesheet" href="/assets/vendor/dataTables.dataTables.min.css">
+        <link rel="stylesheet" href="/assets/app.css">
     </head>
     <body>
         <a class="visually-hidden-focusable skip" href="#content">Langsung ke konten</a>
@@ -83,13 +83,13 @@
                 <span class="fw-bold text-primary">TIKETIN</span><span class="text-secondary small">Temukan acara. Pesan pengalaman. Buat cerita.</span>
             </div>
         </footer>
-        <script src="<?= base_url('assets/vendor/bootstrap.bundle.min.js') ?>" defer>
+        <script src="/assets/vendor/bootstrap.bundle.min.js" defer>
         </script>
-        <script src="<?= base_url('assets/vendor/jquery.min.js') ?>" defer>
+        <script src="/assets/vendor/jquery.min.js" defer>
         </script>
-        <script src="<?= base_url('assets/vendor/dataTables.min.js') ?>" defer>
+        <script src="/assets/vendor/dataTables.min.js" defer>
         </script>
-        <script src="<?= base_url('assets/app.js') ?>" defer>
+        <script src="/assets/app.js" defer>
         </script>
         <?= $this->renderSection('scripts') ?>
     </body>

@@ -36,6 +36,7 @@ $routes->group('manage', ['filter' => 'auth:admin,organizer'], static function (
     $routes->post('events/(:num)/archive', 'ManageController::archive/$1');
     $routes->post('events/(:num)/tickets', 'ManageController::saveTicket/$1');
     $routes->post('events/(:num)/tickets/(:num)', 'ManageController::saveTicket/$1/$2');
+    $routes->post('events/(:num)/tickets/(:num)/delete', 'ManageController::deleteTicket/$1/$2');
     $routes->get('payments', 'ManageController::payments');
     $routes->post('payments/(:num)/verify', 'PaymentController::verify/$1');
     $routes->get('reports', 'ReportController::index');
@@ -47,6 +48,7 @@ $routes->group('manage', ['filter' => 'auth:admin'], static function ($routes) {
     $routes->get('categories', 'ManageController::categories');
     $routes->post('categories', 'ManageController::saveCategory');
     $routes->post('categories/(:num)', 'ManageController::saveCategory/$1');
+    $routes->post('categories/(:num)/delete', 'ManageController::deleteCategory/$1');
 });
 $routes->group('officer', ['filter' => 'auth:admin,organizer,officer'], static function ($routes) {
     $routes->get('check-in', 'ManageController::checkin');

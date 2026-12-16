@@ -25,6 +25,14 @@
                 </button>
             </div>
         </form>
+        <?php if ($category): ?>
+        <form method="post" action="<?= site_url('manage/categories/' . $category['id'] . '/delete') ?>" data-confirm="Hapus kategori ini? Hanya kategori yang belum dipakai acara yang dapat dihapus." class="mt-2">
+            <?= csrf_field() ?>
+            <button class="btn btn-outline-danger btn-sm">
+                Hapus kategori
+            </button>
+        </form>
+        <?php endif ?>
     </div>
 <?php endforeach ?>
 </div>

@@ -65,7 +65,7 @@ class AuthController extends AppController
                 'name' => 'required|max_length[120]',
                 'email' => 'required|valid_email|max_length[190]|is_unique[users.email]',
                 'password' => 'required|min_length[10]|max_length[200]',
-                'phone' => 'permit_empty|max_length[30]',
+                'phone' => 'permit_empty|max_length[30]|regex_match[/^\+?[0-9]{7,20}$/]',
             ]);
 
             $role = db_connect()->table('roles')->where('role_name', 'customer')->get()->getRowArray();
@@ -100,7 +100,7 @@ class AuthController extends AppController
 
             $this->valid($data, [
                 'name' => 'required|max_length[120]',
-                'phone' => 'permit_empty|max_length[30]',
+                'phone' => 'permit_empty|max_length[30]|regex_match[/^\+?[0-9]{7,20}$/]',
             ]);
 
             $password = (string) $this->request->getPost('password');

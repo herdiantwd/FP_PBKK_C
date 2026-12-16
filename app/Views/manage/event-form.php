@@ -103,6 +103,14 @@
                         Terjual: <?= $ticket['sold_qty'] ?> · Reservasi: <?= $ticket['reserved_qty'] ?>
                     </p>
                     <?= view('manage/ticket-form', ['ticket' => $ticket, 'event' => $event]) ?>
+                    <?php if ((int) $ticket['sold_qty'] === 0 && (int) $ticket['reserved_qty'] === 0): ?>
+                    <form method="post" action="<?= site_url('manage/events/' . $event['id'] . '/tickets/' . $ticket['id'] . '/delete') ?>" data-confirm="Hapus kategori tiket ini? Hanya kategori yang belum pernah dipakai pemesanan yang dapat dihapus." class="mt-2">
+                        <?= csrf_field() ?>
+                        <button class="btn btn-outline-danger btn-sm">
+                            Hapus kategori tiket
+                        </button>
+                    </form>
+                    <?php endif ?>
                 </div>
                 </details>
             <?php endforeach ?>

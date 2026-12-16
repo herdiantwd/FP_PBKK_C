@@ -16,7 +16,7 @@
                 <?php if ($register): ?>
                     <label class="form-label" for="name">Nama lengkap</label><input class="form-control mb-3" id="name" name="name" autocomplete="name" maxlength="120" required>
                     <label class="form-label" for="phone">
-                    Nomor telepon (opsional)</label><input class="form-control mb-3" id="phone" name="phone" autocomplete="tel" maxlength="30">
+                    Nomor telepon (opsional)</label><input class="form-control mb-3" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
                 <?php endif ?>
                 <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" name="email" type="email" autocomplete="email" maxlength="190" required>
                 <label class="form-label" for="password">

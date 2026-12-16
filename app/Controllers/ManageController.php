@@ -302,6 +302,34 @@ class ManageController extends AppController
         }, '/manage/events/' . $eventId . '/edit');
     }
 
+    public function deleteTicket(int $eventId, int $id)
+    {
+        return $this->action(function () use ($eventId, $id) {
+            Access::event($this->actor(), $eventId);
+
+            $db = db_connect();
+            $ticket = $db->table('ticket_categories')
+                ->where(['id' => $id, 'event_id' => $eventId])
+                ->get()
+                ->getRowArray();
+            if (!$ticket) {
+                throw new \DomainException('Kategori tiket tidak ditemukan.');
+            }
+
+            if ((int) $ticket['sold_qty'] > 0 || (int) $ticket['reserved_qty'] > 0) {
+                throw new \DomainException('Kategori tiket dengan penjualan atau reservasi aktif tidak dapat dihapus.');
+            }
+
+            $referenced = $db->table('booking_items')->where('ticket_category_id', $id)->countAllResults();
+            if ($referenced > 0) {
+                throw new \DomainException('Kategori tiket sudah pernah dipakai dalam pemesanan dan tidak dapat dihapus.');
+            }
+
+            $db->table('ticket_categories')->where('id', $id)->delete();
+            Access::audit((int) $this->actor()['id'], 'ticket.category.deleted', (string) $id);
+        }, '/manage/events/' . $eventId . '/edit');
+    }
+
     public function payments()
     {
         (new BookingService())->expireDue();
@@ -345,7 +373,7 @@ class ManageController extends AppController
             $this->valid($data, [
                 'name' => 'required|max_length[120]',
                 'email' => 'required|valid_email|max_length[190]',
-                'phone' => 'permit_empty|max_length[30]',
+                'phone' => 'permit_empty|max_length[30]|regex_match[/^\+?[0-9]{7,20}$/]',
                 'role_id' => 'required|is_natural_no_zero|is_not_unique[roles.id]',
                 'status' => 'required|in_list[active,inactive]',
             ]);
@@ -423,6 +451,25 @@ class ManageController extends AppController
             }
 
             Access::audit((int) $this->actor()['id'], 'category.saved', $data['category_name']);
+        }, '/manage/categories');
+    }
+
+    public function deleteCategory(int $id)
+    {
+        return $this->action(function () use ($id) {
+            $db = db_connect();
+            $category = $db->table('event_categories')->where('id', $id)->get()->getRowArray();
+            if (!$category) {
+                throw new \DomainException('Kategori acara tidak ditemukan.');
+            }
+
+            $used = $db->table('events')->where('category_id', $id)->countAllResults();
+            if ($used > 0) {
+                throw new \DomainException('Kategori masih dipakai oleh ' . $used . ' acara dan tidak dapat dihapus.');
+            }
+
+            $db->table('event_categories')->where('id', $id)->delete();
+            Access::audit((int) $this->actor()['id'], 'category.deleted', $category['category_name']);
         }, '/manage/categories');
     }
 

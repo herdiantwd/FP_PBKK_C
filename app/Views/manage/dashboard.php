@@ -72,7 +72,7 @@
     </div>
 </div>
 <?= $this->endSection() ?><?= $this->section('scripts') ?>
-<script src="<?= base_url('assets/vendor/chart.umd.js') ?>" defer>
+<script src="/assets/vendor/chart.umd.js" defer>
 </script>
 <script type="application/json" id="chart-data">
     <?php
