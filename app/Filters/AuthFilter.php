@@ -14,9 +14,21 @@ class AuthFilter implements FilterInterface
         $user = (new UserModel())->withRole((int) session()->get('user_id'));
         if (!$user || $user['status'] !== 'active') {
             session()->remove('user_id');
+
             return redirect()->to('/login')->with('error', 'Silakan masuk untuk melanjutkan.');
         }
-        if ($arguments && !in_array($user['role_name'], $arguments, true)) return service('response')->setStatusCode(403)->setBody('Akses ditolak.');
+
+        if ($arguments && !in_array($user['role_name'], $arguments, true)) {
+            return service('response')->setStatusCode(403)->setBody('Akses ditolak.');
+        }
+
+        return null;
     }
-    public function after(RequestInterface $request, ResponseInterface $response, $arguments = null) { $response->setHeader('Cache-Control', 'no-store, private'); }
+
+    public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
+    {
+        $response->setHeader('Cache-Control', 'no-store, private');
+
+        return $response;
+    }
 }

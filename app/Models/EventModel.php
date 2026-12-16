@@ -14,11 +14,31 @@ class EventModel extends Model
     {
         $ticketTable = $this->db->prefixTable('ticket_categories');
         $eventTable = $this->db->prefixTable('events');
-        $this->select('events.*, event_categories.category_name, (SELECT MIN(price) FROM ' . $ticketTable . ' WHERE event_id=' . $eventTable . '.id AND status=\'active\') AS starting_price, (SELECT COALESCE(SUM(sold_qty),0) FROM ' . $ticketTable . ' WHERE event_id=' . $eventTable . '.id) AS sold')
-            ->join('event_categories', 'event_categories.id=events.category_id')->where('events.status', 'published')->where('event_date >=', date('Y-m-d'));
-        if ($query !== '') $this->groupStart()->like('event_name', $query)->orLike('venue', $query)->groupEnd();
-        if ($category !== '') $this->where('category_id', $category);
-        if ($city !== '') $this->where('city', $city);
-        return $this->orderBy(match ($sort) { 'newest' => 'events.created_at DESC', 'popular' => 'sold DESC', default => 'event_date ASC' })->findAll(60);
+
+        $startingPrice = "(SELECT MIN(price) FROM {$ticketTable} WHERE event_id={$eventTable}.id AND status='active') AS starting_price";
+        $soldTotal = "(SELECT COALESCE(SUM(sold_qty),0) FROM {$ticketTable} WHERE event_id={$eventTable}.id) AS sold";
+
+        $this->select('events.*, event_categories.category_name, ' . $startingPrice . ', ' . $soldTotal)
+            ->join('event_categories', 'event_categories.id=events.category_id')
+            ->where('events.status', 'published')
+            ->where('event_date >=', date('Y-m-d'));
+
+        if ($query !== '') {
+            $this->groupStart()->like('event_name', $query)->orLike('venue', $query)->groupEnd();
+        }
+        if ($category !== '') {
+            $this->where('category_id', $category);
+        }
+        if ($city !== '') {
+            $this->where('city', $city);
+        }
+
+        $orderBy = match ($sort) {
+            'newest' => 'events.created_at DESC',
+            'popular' => 'sold DESC',
+            default => 'event_date ASC',
+        };
+
+        return $this->orderBy($orderBy)->findAll(60);
     }
 }
