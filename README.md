@@ -1,6 +1,15 @@
-# TIKETIN — Aplikasi Final
+# Final Project - TIKETIN
 
-## 1. Deskripsi Singkat Tugas
+### Identitas Kelompok
+
+| Name              | NRP        | 
+|-------------------|------------|
+| Herdian Tri Wardhana         | 5025241229       | 
+| Nabil Irawan        | 5025241231      | 
+
+Link Demo : [Link](https://youtu.be/0l64sqTxLQs)
+
+## 1. Deskripsi Singkat
 
 Aplikasi pemesanan dan pengelolaan tiket online berbasis **CodeIgniter 4, PHP, MySQL/MariaDB, dan Bootstrap 5**, mengacu pada [PRD TIKETIN](docs/PRD_Aplikasi_TIKETIN_CodeIgniter4.pdf). Pelanggan dapat mencari acara, memesan tiket, mengirim referensi transfer, dan memperoleh e-ticket setelah pembayaran disetujui. Penyelenggara mengelola acara, kuota, peserta, dan laporan; petugas memvalidasi QR saat check-in.
 
@@ -98,8 +107,6 @@ Buka **http://127.0.0.1:8080**. Jika PHP XAMPP belum masuk PATH atau ekstensi be
 - CSRF, validasi input server, SQL binding/query builder, escaping output, upload image nonpublik, dan audit aktivitas.
 - Desain responsif dengan Bootstrap 5 dan aset lokal.
 
-**Pengujian:** 14 tes domain/integrasi dengan 39 assertion lolos pada SQLite dan MariaDB. Uji delapan proses booking dan delapan proses check-in serentak, alur HTTP end-to-end, unduhan PDF/Excel, serta browser desktop/390 piksel juga lolos. Detail dan batas verifikasi tersedia di [panduan pengujian](docs/TESTING.md).
-
 ## 4. Snapshot / Screenshot Halaman
 
 Screenshot diambil dari aplikasi CI4 yang berjalan dengan database dan data demo lokal.
@@ -117,7 +124,5 @@ Screenshot diambil dari aplikasi CI4 yang berjalan dengan database dan data demo
 ![Halaman laporan dengan filter dan ekspor](screenshots/reports.png)
 
 ### Tampilan Mobile
-
-Tangkapan halaman pada lebar viewport 390 piksel.
 
 ![Tampilan mobile aplikasi final TIKETIN](screenshots/mobile.png)
