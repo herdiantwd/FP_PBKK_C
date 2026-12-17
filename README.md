@@ -9,6 +9,8 @@
 
 Link Demo : [Link](https://youtu.be/0l64sqTxLQs)
 
+Link Website : [Link](https://157.20.32.197:8080/)
+
 ## 1. Deskripsi Singkat
 
 Aplikasi pemesanan dan pengelolaan tiket online berbasis **CodeIgniter 4, PHP, MySQL/MariaDB, dan Bootstrap 5**, mengacu pada [PRD TIKETIN](docs/PRD_Aplikasi_TIKETIN_CodeIgniter4.pdf). Pelanggan dapat mencari acara, memesan tiket, mengirim referensi transfer, dan memperoleh e-ticket setelah pembayaran disetujui. Penyelenggara mengelola acara, kuota, peserta, dan laporan; petugas memvalidasi QR saat check-in.
