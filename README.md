@@ -9,7 +9,7 @@
 
 Link Demo : [Link](https://youtu.be/0l64sqTxLQs)
 
-Link Website : [Link](https://157.20.32.197:8080/)
+Link Website : [Link](http://157.20.32.197:8080/)
 
 ## 1. Deskripsi Singkat
 
